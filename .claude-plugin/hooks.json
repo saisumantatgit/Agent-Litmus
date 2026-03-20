@@ -1,8 +1,8 @@
 {
-  "hooks": {
-    "SessionStart": {
-      "message": "\ud83e\uddea Agent-Litmus loaded. Commands: /litmus-scan, /litmus-edge, /litmus-strength, /litmus-fix, /litmus-report",
-      "display": "always"
+  "hooks": [
+    {
+      "type": "SessionStart",
+      "command": "echo '🧪 Agent-Litmus loaded. Commands: /litmus-scan, /litmus-edge, /litmus-strength, /litmus-fix, /litmus-report'"
     }
-  }
+  ]
 }
