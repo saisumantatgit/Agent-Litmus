@@ -1,0 +1,54 @@
+{
+  "name": "Agent-Litmus",
+  "version": "1.0.0",
+  "tagline": "The test your tests have to pass.",
+  "description": "Test quality governance for AI agent workflows. Detects hollow assertions, missing edge cases, green-bar theater, and 12 violation types across 4 categories. Computes Test Quality Score (TQS) 0-100.",
+  "author": "Sai Sumanth Battepati",
+  "license": "MIT",
+  "repository": "https://github.com/saisumantatgit/Agent-Litmus",
+  "commands": [
+    {
+      "name": "litmus-scan",
+      "description": "Scan a test file for 12 violation types across assertions, design, coverage, and integrity",
+      "skill": "test-audit"
+    },
+    {
+      "name": "litmus-edge",
+      "description": "Identify all edge cases in source code and check which are tested",
+      "skill": "edge-analysis"
+    },
+    {
+      "name": "litmus-strength",
+      "description": "Thought-experiment mutation testing — would these tests catch real bugs?",
+      "skill": "strength-analysis"
+    },
+    {
+      "name": "litmus-fix",
+      "description": "Generate concrete improved test code from violation findings",
+      "skill": "test-fix"
+    },
+    {
+      "name": "litmus-report",
+      "description": "Batch audit all tests and compute project-wide Test Quality Score",
+      "skill": "test-report"
+    }
+  ],
+  "agents": [
+    "assertion-analyzer",
+    "edge-detector",
+    "mutation-reasoner",
+    "test-improver",
+    "quality-aggregator"
+  ],
+  "suite": {
+    "family": "Agent Suite",
+    "products": [
+      "Agent-PROVE",
+      "Agent-Trace",
+      "Agent-Drift",
+      "Agent-Litmus",
+      "Agent-Cite",
+      "Agent-Scribe"
+    ]
+  }
+}

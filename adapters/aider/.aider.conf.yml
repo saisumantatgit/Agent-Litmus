@@ -1,0 +1,39 @@
+# Agent-Litmus Configuration for Aider
+# "The test your tests have to pass."
+
+# System prompt addition for test quality governance
+system-prompt-suffix: |
+  You follow Agent-Litmus test quality standards when writing or reviewing tests.
+  
+  ASSERTION RULES:
+  - Write STRONG assertions that check specific values, not just existence
+  - Never use: toBeDefined(), toBeTruthy(), assertNotNull() when values are verifiable
+  - Avoid: toBeGreaterThan(0), toContain(), isinstance() when exact values are knowable
+  - Every test function MUST have at least one assertion
+  
+  12 VIOLATION TYPES TO AVOID:
+  - HOLLOW_ASSERTION: check values, not existence
+  - WEAK_ASSERTION: check exact values, not partial properties
+  - NO_ASSERTION: every test needs assertions
+  - IMPLEMENTATION_COUPLING: test behavior, not implementation
+  - OVER_MOCKING: mock I/O boundaries only
+  - BRITTLE_SELECTOR: use stable selectors
+  - MISSING_EDGE_CASE: test null, empty, boundary, errors
+  - HAPPY_PATH_ONLY: include error path tests
+  - DUPLICATE_TEST_LOGIC: parameterize repetitive tests
+  - TEST_PRIVATE_METHOD: test public API only
+  - HARDCODED_DEPENDENCY: use relative paths and env vars
+  - FLAKY_INDICATOR: avoid sleep and timing-dependent checks
+  
+  EDGE CASE CHECKLIST for every function:
+  - Null/undefined inputs
+  - Empty collections and strings
+  - Boundary values (0, -1, MAX)
+  - Error/exception paths
+  - Invalid input types
+  
+  TEST QUALITY SCORE target: >= 80 (PROTECTED)
+  TQS = assertion_strength * 0.40 + violation_penalty * 0.30 + edge_coverage * 0.30
+
+# Lint command for test files (optional integration)
+# lint-cmd: "echo 'Run /litmus-scan for test quality audit'"

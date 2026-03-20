@@ -1,0 +1,171 @@
+# Agent-Litmus Configuration
+# The test your tests have to pass.
+#
+# Place this file at your project root as .litmus-protocol.yaml
+# or customize and point to it with --config
+
+# ─── Violation Severities ───────────────────────────────────────────
+# Override default severities for any of the 12 violation types.
+# Values: critical, error, warning, info, off
+
+violations:
+  # Category A: Assertion Weakness
+  HOLLOW_ASSERTION: error
+  WEAK_ASSERTION: warning
+  NO_ASSERTION: critical
+
+  # Category B: Test Design
+  IMPLEMENTATION_COUPLING: error
+  OVER_MOCKING: error
+  BRITTLE_SELECTOR: warning
+
+  # Category C: Coverage Gaps
+  MISSING_EDGE_CASE: warning
+  HAPPY_PATH_ONLY: warning          # Escalates to error if source has error handling
+
+  # Category D: Test Integrity
+  DUPLICATE_TEST_LOGIC: info
+  TEST_PRIVATE_METHOD: warning
+  HARDCODED_DEPENDENCY: warning
+  FLAKY_INDICATOR: warning
+
+# ─── Test File Patterns ─────────────────────────────────────────────
+# Glob patterns to discover test files.
+
+test_patterns:
+  - "**/*.test.{ts,tsx,js,jsx,mjs,cjs}"
+  - "**/*.spec.{ts,tsx,js,jsx,mjs,cjs}"
+  - "**/test_*.py"
+  - "**/*_test.py"
+  - "**/*_test.go"
+  - "**/*Test.java"
+  - "**/*_test.rs"
+  - "**/__tests__/**/*.{ts,tsx,js,jsx}"
+
+# ─── Source-to-Test Mapping ─────────────────────────────────────────
+# Strategy for auto-detecting source files from test files.
+
+source_mapping:
+  strategies:
+    - pattern: "(.+)\\.test\\.(ts|tsx|js|jsx)$"
+      source: "$1.$2"
+    - pattern: "(.+)\\.spec\\.(ts|tsx|js|jsx)$"
+      source: "$1.$2"
+    - pattern: "test_(.+)\\.py$"
+      source: "$1.py"
+    - pattern: "(.+)_test\\.py$"
+      source: "$1.py"
+    - pattern: "(.+)_test\\.go$"
+      source: "$1.go"
+    - pattern: "(.+)Test\\.java$"
+      source: "$1.java"
+    - pattern: "(.+)_test\\.rs$"
+      source: "$1.rs"
+  search_dirs:
+    - "src/"
+    - "lib/"
+    - "app/"
+    - "pkg/"
+    - "internal/"
+    - "./"
+
+# ─── Ignore Patterns ────────────────────────────────────────────────
+# Files and directories to skip during scanning.
+
+ignore:
+  - "node_modules/"
+  - "vendor/"
+  - ".git/"
+  - "dist/"
+  - "build/"
+  - "target/"
+  - "__snapshots__/"
+  - ".litmus/"
+  - "coverage/"
+  - ".next/"
+  - ".nuxt/"
+
+# ─── TQS Thresholds ─────────────────────────────────────────────────
+# Test Quality Score verdict boundaries.
+
+tqs:
+  protected: 80      # TQS >= 80 = PROTECTED
+  at_risk: 50        # TQS 50-79 = AT_RISK
+  exposed: 0         # TQS < 50 = EXPOSED
+
+# ─── Scoring Weights ────────────────────────────────────────────────
+# Weights for TQS calculation. Must sum to 1.0.
+
+scoring:
+  assertion_strength: 0.40
+  violation_penalty: 0.30
+  edge_coverage: 0.30
+
+# ─── Violation Penalties ─────────────────────────────────────────────
+# Points deducted from violation_penalty score (starts at 100).
+
+penalties:
+  critical: 15
+  error: 8
+  warning: 3
+  info: 1
+
+# ─── Assertion Classification ───────────────────────────────────────
+# Weights for assertion_strength score calculation.
+
+assertion_weights:
+  strong: 0           # No penalty
+  weak: 1.0           # -1 point per percentage
+  hollow: 2.0         # -2 points per percentage
+
+# ─── Edge Analysis ──────────────────────────────────────────────────
+
+edge:
+  depth: basic         # basic or thorough
+  categories:
+    - null_undefined
+    - empty_collections
+    - boundary_values
+    - error_paths
+    - type_coercion       # thorough only
+    - concurrency          # thorough only
+    - state_transitions    # thorough only
+
+# ─── Mutation Analysis ──────────────────────────────────────────────
+
+mutations:
+  per_function: 5       # Number of thought-experiment mutations per function
+  categories:
+    - operator
+    - value
+    - logic
+    - boundary
+
+# ─── Scan Verdicts ──────────────────────────────────────────────────
+# Thresholds for per-file scan verdicts.
+
+scan_verdicts:
+  effective:
+    max_errors: 0
+    max_criticals: 0
+    min_strong_pct: 70
+  weak:
+    has_errors: true
+    has_strong: true
+  hollow:
+    min_hollow_weak_pct: 50
+    # OR any critical violations
+
+# ─── Edge Verdicts ──────────────────────────────────────────────────
+
+edge_verdicts:
+  covered: 80          # 80%+ edge coverage
+  gaps: 40             # 40-79%
+  exposed: 0           # <40%
+
+# ─── Strength Verdicts ──────────────────────────────────────────────
+
+strength_verdicts:
+  strong: 80           # 80%+ mutations caught
+  moderate: 40         # 40-79%
+  theater: 0           # <40%

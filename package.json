@@ -1,0 +1,36 @@
+{
+  "name": "agent-litmus",
+  "version": "1.0.0",
+  "description": "Test quality governance for AI agent workflows. The test your tests have to pass.",
+  "author": "Sai Sumanth Battepati",
+  "license": "MIT",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/saisumantatgit/Agent-Litmus"
+  },
+  "keywords": [
+    "test-quality",
+    "assertion-quality",
+    "mutation-testing",
+    "test-governance",
+    "green-bar-theater",
+    "test-smells",
+    "ai-test-quality",
+    "claude-code-plugin",
+    "agent-suite"
+  ],
+  "engines": {
+    "node": ">=18.0.0"
+  },
+  "files": [
+    ".claude/",
+    ".claude-plugin/",
+    "references/",
+    "templates/",
+    "prompts/",
+    "adapters/",
+    "install.sh",
+    "README.md",
+    "LICENSE"
+  ]
+}
