@@ -6,7 +6,13 @@
 
 ## Purpose
 
+Dependency: This skill internally invokes the test-audit skill workflow (Step 2). The test-audit skill must be available.
+
 Batch-audit all test files in a project or scope. Compute a project-wide Test Quality Score (TQS) from 0-100. Rank files, identify patterns, and generate actionable recommendations.
+
+## Configuration
+
+If `.litmus-protocol.yaml` exists in the project root, read it and use its values for thresholds, weights, and ignore patterns. Otherwise use defaults defined in this skill.
 
 ## Arguments
 
@@ -66,6 +72,8 @@ TQS = assertion_strength * 0.40 + violation_penalty * 0.30 + edge_coverage * 0.3
 - Based on edge analysis of source files
 - For files without source detection: use assertion_strength as proxy
 - For files with source: actual edge coverage percentage
+
+For project-wide TQS: compute per-file TQS scores first, then calculate the weighted average across all files (weighted by number of test assertions per file).
 
 ### Step 4: Rank and Categorize
 

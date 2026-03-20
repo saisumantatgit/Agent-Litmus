@@ -18,6 +18,10 @@ Takes violations from a litmus-scan audit and generates concrete improved test c
 | --auto | No | Apply fixes automatically without confirmation |
 | --focus | No | Fix only a specific violation type or category: A, B, C, D, or a type like HOLLOW_ASSERTION |
 
+## Configuration
+
+If `.litmus-protocol.yaml` exists in the project root, read it and use its values for thresholds, weights, and ignore patterns. Otherwise use defaults defined in this skill.
+
 ## Workflow
 
 ### Step 1: Gather Context

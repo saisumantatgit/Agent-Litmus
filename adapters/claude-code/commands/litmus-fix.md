@@ -41,3 +41,5 @@ Constraints:
 - Do NOT generate test files from scratch — improve existing tests only.
 - Match existing code style exactly.
 - Do NOT introduce new dependencies.
+
+<!-- Keep in sync with .claude/commands/litmus-fix.md -->

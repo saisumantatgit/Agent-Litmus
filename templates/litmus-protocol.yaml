@@ -95,6 +95,7 @@ tqs:
 
 # ─── Scoring Weights ────────────────────────────────────────────────
 # Weights for TQS calculation. Must sum to 1.0.
+# All scores floored at 0, capped at 100
 
 scoring:
   assertion_strength: 0.40
@@ -121,7 +122,9 @@ assertion_weights:
 # ─── Edge Analysis ──────────────────────────────────────────────────
 
 edge:
-  depth: basic         # basic or thorough
+  # depth: basic — uses first 4 edge categories (null/empty/boundary/error paths)
+  # depth: thorough — adds type coercion, concurrency, state transitions (all 7 categories)
+  depth: basic
   categories:
     - null_undefined
     - empty_collections

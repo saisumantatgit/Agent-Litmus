@@ -32,3 +32,5 @@ Follow the edge-analysis skill workflow defined in `.claude/skills/edge-analysis
 8. Output edge case map, priority gaps, and test code recommendations.
 
 If --depth thorough, include concurrency and state transition edge cases.
+
+<!-- Keep in sync with .claude/commands/litmus-edge.md -->

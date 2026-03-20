@@ -66,6 +66,8 @@ TQS = assertion_strength * 0.40 + violation_penalty * 0.30 + edge_coverage * 0.3
 | violation_penalty | 100 - (critical * 15) - (error * 8) - (warning * 3) - (info * 1) |
 | edge_coverage | Tested edges / total edges * 100 |
 
+All component scores are floored at 0 (no negative values). The final TQS is capped at 100.
+
 **Verdicts:**
 - PROTECTED: TQS >= 80
 - AT_RISK: TQS 50-79

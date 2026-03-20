@@ -30,3 +30,5 @@ Follow the strength-analysis skill workflow defined in `.claude/skills/strength-
 6. Compute mutation score and per-test power ratings.
 7. Verdict: STRONG / MODERATE / THEATER.
 8. Output mutation results, power ratings, surviving mutations, and recommendations.
+
+<!-- Keep in sync with .claude/commands/litmus-strength.md -->

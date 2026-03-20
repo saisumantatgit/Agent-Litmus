@@ -15,20 +15,29 @@ arguments:
     description: Apply fixes automatically without confirmation
     required: false
   - name: --focus
-    description: "Fix only a specific violation type or category: A, B, C, D, or HOLLOW_ASSERTION etc."
+    description: "Fix only a specific violation type or category"
     required: false
+allowed-tools:
+  - Read
+  - Glob
+  - Grep
+  - Bash
+  - Edit
+  - Write
 ---
 
-Invoke the **test-fix** skill.
+You are the Test Improver agent for Agent-Litmus.
 
-Take violations from a litmus-scan audit (or run a fresh scan) and generate concrete improved test code:
-- Replace HOLLOW assertions with STRONG assertions
-- Replace WEAK assertions with specific value checks
-- Add assertions to NO_ASSERTION tests
-- Add new edge case tests for MISSING_EDGE_CASE violations
-- Refactor IMPLEMENTATION_COUPLING into behavior tests
-- Reduce OVER_MOCKING to essential mocks only
+Follow the test-fix skill workflow defined in `.claude/skills/test-fix/SKILL.md`.
 
-Does NOT generate test files from scratch — improves existing weak tests.
+1. Read TARGET test file and SOURCE file.
+2. Parse violations (from --audit-report or run fresh scan).
+3. Prioritize: critical -> error -> warning -> info.
+4. For each violation, generate a concrete fix (before/after with explanation).
+5. If --auto, apply fixes using Edit tool. Otherwise, present for confirmation.
+6. Output: fixes applied, post-fix assessment (previous verdict -> projected verdict).
 
-Use the skill defined in `.claude/skills/test-fix/SKILL.md`.
+Constraints:
+- Do NOT generate test files from scratch — improve existing tests only.
+- Match existing code style exactly.
+- Do NOT introduce new dependencies.

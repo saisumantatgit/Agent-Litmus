@@ -161,6 +161,8 @@ TQS = assertion_strength * 0.40 + violation_penalty * 0.30 + edge_coverage * 0.3
 | Violation Penalty (30%) | 100 - (critical x 15) - (error x 8) - (warning x 3) - (info x 1) |
 | Edge Coverage (30%) | Tested edges / total edges x 100 |
 
+All component scores are floored at 0 (no negative values). The final TQS is capped at 100.
+
 ### Verdicts
 
 | TQS | Verdict | Meaning |
@@ -302,10 +304,10 @@ Agent-Litmus is one of six products in the Agent Suite for AI agent governance:
 | Product | Tagline | Purpose |
 |---------|---------|---------|
 | [Agent-PROVE](https://github.com/saisumantatgit/Agent-PROVE) | "Prove it or it fails." | Thinking validation — structured reasoning frameworks |
-| Agent-Trace | "See the ripple effect before it happens." | Blast radius mapping — impact analysis before changes |
-| Agent-Drift | "Not on my watch." | Drift detection — catch when agents deviate from instructions |
+| [Agent-Trace](https://github.com/saisumantatgit/Agent-Trace) | "See the ripple effect before it happens." | Blast radius mapping — impact analysis before changes |
+| [Agent-Drift](https://github.com/saisumantatgit/Agent-Drift) | "Not on my watch." | Drift detection — catch when agents deviate from instructions |
 | **Agent-Litmus** | **"The test your tests have to pass."** | **Test quality governance — are tests protecting code?** |
-| Agent-Cite | "Cite it or it's opinion." | Evidence enforcement — require citations for claims |
+| [Agent-Cite](https://github.com/saisumantatgit/Agent-Cite) | "Cite it or it's opinion." | Evidence enforcement — require citations for claims |
 | [Agent-Scribe](https://github.com/saisumantatgit/Agent-Scribe) | "Nothing is lost." | Session governance — capture decisions and context |
 
 ---

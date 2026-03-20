@@ -17,6 +17,10 @@ Scan a single test file for all 12 violation types across 4 categories. Determin
 | --strict | No | Treat warnings as errors for verdict calculation |
 | --focus | No | Limit scan to a specific category: A (assertions), B (design), C (coverage), D (integrity) |
 
+## Configuration
+
+If `.litmus-protocol.yaml` exists in the project root, read it and use its values for thresholds, weights, and ignore patterns. Otherwise use defaults defined in this skill.
+
 ## Workflow
 
 ### Step 1: Resolve Files
@@ -107,12 +111,18 @@ Scan a single test file for all 12 violation types across 4 categories. Determin
 - Date literals: `new Date('2024-01-15')`, frozen timestamps
 - Detection: regex for path patterns, localhost/IP+port, date constructors with literals
 
+**FLAKY_INDICATOR** (warning):
+- `setTimeout`, `sleep`, timing-based assertions
+- `Math.random()`, unseeded random values
+- Non-deterministic ordering assumptions
+- Detection: regex for sleep/setTimeout/random calls, timing assertions
+
 ### Step 7: Compute Verdict
 
 Count violations by severity:
 - **Critical:** NO_ASSERTION
-- **Error:** HOLLOW_ASSERTION, IMPLEMENTATION_COUPLING, OVER_MOCKING, HAPPY_PATH_ONLY (escalated)
-- **Warning:** WEAK_ASSERTION, BRITTLE_SELECTOR, MISSING_EDGE_CASE, HAPPY_PATH_ONLY, TEST_PRIVATE_METHOD, HARDCODED_DEPENDENCY
+- **Error:** HOLLOW_ASSERTION, IMPLEMENTATION_COUPLING, OVER_MOCKING
+- **Warning:** WEAK_ASSERTION, BRITTLE_SELECTOR, MISSING_EDGE_CASE, HAPPY_PATH_ONLY (escalates to error if source code has error handling that tests don't cover), TEST_PRIVATE_METHOD, HARDCODED_DEPENDENCY, FLAKY_INDICATOR
 - **Info:** DUPLICATE_TEST_LOGIC
 
 If --strict: warnings count as errors.

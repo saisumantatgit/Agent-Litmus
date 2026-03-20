@@ -16,6 +16,10 @@ Thought-experiment mutation testing. For each test, reason about whether meaning
 | --source | No | Path to the source file (auto-detected if omitted) |
 | --mutations | No | Number of mutations to reason about per function (default: 5) |
 
+## Configuration
+
+If `.litmus-protocol.yaml` exists in the project root, read it and use its values for thresholds, weights, and ignore patterns. Otherwise use defaults defined in this skill.
+
 ## Workflow
 
 ### Step 1: Resolve Files

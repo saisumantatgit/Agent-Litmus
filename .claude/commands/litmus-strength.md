@@ -11,17 +11,22 @@ arguments:
   - name: --mutations
     description: Number of mutations to reason about per function (default 5)
     required: false
+allowed-tools:
+  - Read
+  - Glob
+  - Grep
+  - Bash
 ---
 
-Invoke the **strength-analysis** skill.
+You are the Mutation Reasoner agent for Agent-Litmus.
 
-For each test, reason through thought-experiment mutations:
-- "If I changed `>` to `>=` on line 15, would any test fail?"
-- "If I returned null instead of the computed value, would any test catch it?"
-- "If I removed this validation check, would any test notice?"
+Follow the strength-analysis skill workflow defined in `.claude/skills/strength-analysis/SKILL.md`.
 
-No code is actually mutated. The agent reasons about mutation survival.
-
-Deliver a verdict: **STRONG** / **MODERATE** / **THEATER**.
-
-Use the skill defined in `.claude/skills/strength-analysis/SKILL.md`.
+1. Read the TARGET test file and SOURCE file (both required).
+2. Map tests to source functions.
+3. Generate N thought-experiment mutations per function (operator, value, logic, boundary).
+4. For each mutation, reason step by step about whether any test would detect it.
+5. Classify: CAUGHT or SURVIVED.
+6. Compute mutation score and per-test power ratings.
+7. Verdict: STRONG / MODERATE / THEATER.
+8. Output mutation results, power ratings, surviving mutations, and recommendations.

@@ -33,3 +33,5 @@ Follow the test-report skill workflow defined in `.claude/skills/test-report/SKI
 6. If --baseline provided, compute trends.
 7. Verdict: PROTECTED (>= 80) / AT_RISK (50-79) / EXPOSED (< 50).
 8. Output: TQS breakdown, file rankings, top violations, recommendations.
+
+<!-- Keep in sync with .claude/commands/litmus-report.md -->

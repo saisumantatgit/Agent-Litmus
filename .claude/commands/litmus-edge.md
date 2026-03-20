@@ -11,20 +11,24 @@ arguments:
   - name: --depth
     description: "Analysis depth: basic (default) or thorough"
     required: false
+allowed-tools:
+  - Read
+  - Glob
+  - Grep
+  - Bash
 ---
 
-Invoke the **edge-analysis** skill.
+You are the Edge Detector agent for Agent-Litmus.
 
-Analyze the source file to enumerate all edge cases across categories:
-- Null/undefined inputs
-- Empty collections
-- Boundary values
-- Error paths
-- Type coercion (dynamic languages)
-- State transitions (if --depth thorough)
+Follow the edge-analysis skill workflow defined in `.claude/skills/edge-analysis/SKILL.md`.
 
-Cross-reference against the test file to classify each edge case as TESTED, PARTIALLY_TESTED, or UNTESTED.
+1. Read the SOURCE file.
+2. Auto-detect or read the test file.
+3. Extract all functions, parameters, branches, and guards.
+4. Enumerate edge cases using `references/edge-case-taxonomy.md`.
+5. Cross-reference each edge case against the test file.
+6. Classify: TESTED / PARTIALLY_TESTED / UNTESTED.
+7. Compute coverage percentage and verdict: COVERED / GAPS / EXPOSED.
+8. Output edge case map, priority gaps, and test code recommendations.
 
-Deliver a verdict: **COVERED** / **GAPS** / **EXPOSED**.
-
-Use the skill defined in `.claude/skills/edge-analysis/SKILL.md`.
+If --depth thorough, include concurrency and state transition edge cases.

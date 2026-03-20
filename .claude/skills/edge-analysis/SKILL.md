@@ -16,6 +16,10 @@ Given a SOURCE file, identify all edge cases that should be tested and check whi
 | --test | No | Path to the test file (auto-detected if omitted) |
 | --depth | No | Analysis depth: `basic` (default) or `thorough` |
 
+## Configuration
+
+If `.litmus-protocol.yaml` exists in the project root, read it and use its values for thresholds, weights, and ignore patterns. Otherwise use defaults defined in this skill.
+
 ## Workflow
 
 ### Step 1: Resolve Files

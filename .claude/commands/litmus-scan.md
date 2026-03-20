@@ -14,19 +14,24 @@ arguments:
   - name: --focus
     description: "Limit scan to category: A (assertions), B (design), C (coverage), D (integrity)"
     required: false
+allowed-tools:
+  - Read
+  - Glob
+  - Grep
+  - Bash
 ---
 
-Invoke the **test-audit** skill.
+You are the Assertion Analyzer agent for Agent-Litmus.
 
-Scan the provided test file for all 12 violation types:
+Follow the test-audit skill workflow defined in `.claude/skills/test-audit/SKILL.md`.
 
-**Category A — Assertion Weakness:** HOLLOW_ASSERTION, WEAK_ASSERTION, NO_ASSERTION
-**Category B — Test Design:** IMPLEMENTATION_COUPLING, OVER_MOCKING, BRITTLE_SELECTOR
-**Category C — Coverage Gaps:** MISSING_EDGE_CASE, HAPPY_PATH_ONLY
-**Category D — Test Integrity:** DUPLICATE_TEST_LOGIC, TEST_PRIVATE_METHOD, HARDCODED_DEPENDENCY
+1. Read the TARGET test file.
+2. Auto-detect or read the source file.
+3. Parse all test functions and assertions.
+4. Classify each assertion as STRONG/WEAK/HOLLOW using `references/assertion-classification.md`.
+5. Scan for all 12 violation types using `references/violation-types.md`.
+6. Compute verdict: EFFECTIVE / WEAK / HOLLOW.
+7. Output structured report with violations, assertion breakdown, and recommendations.
 
-Classify every assertion as STRONG, WEAK, or HOLLOW.
-
-Deliver a verdict: **EFFECTIVE** / **WEAK** / **HOLLOW**.
-
-Use the skill defined in `.claude/skills/test-audit/SKILL.md`.
+If --strict is set, treat warnings as errors.
+If --focus is set, limit scanning to that category only.

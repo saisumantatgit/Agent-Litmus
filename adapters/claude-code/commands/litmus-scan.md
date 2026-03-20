@@ -35,3 +35,5 @@ Follow the test-audit skill workflow defined in `.claude/skills/test-audit/SKILL
 
 If --strict is set, treat warnings as errors.
 If --focus is set, limit scanning to that category only.
+
+<!-- Keep in sync with .claude/commands/litmus-scan.md -->

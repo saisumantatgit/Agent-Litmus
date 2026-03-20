@@ -151,6 +151,38 @@ assertFalse(result == null);
 
 ---
 
+## Rust
+
+### STRONG
+```rust
+assert_eq!(result, 42);
+assert_ne!(result, 0);
+assert!(matches!(result, Ok(value) if value > 0));
+assert!(matches!(result, Err(MyError::NotFound)));
+assert_eq!(result.name, "Alice");
+```
+
+### WEAK
+```rust
+assert!(result.len() > 0);
+assert!(result.is_ok());
+assert!(result.contains("partial"));
+```
+
+### HOLLOW
+```rust
+assert!(result.is_some());
+assert!(option.is_some());
+```
+
+**Classification rules:**
+- `assert_eq!` — STRONG (checks specific value)
+- `assert_ne!` — STRONG (verifies value is not a specific incorrect result)
+- `assert!(x)` — WEAK (bare boolean/truthiness check)
+- `assert!(matches!(x, Pattern))` — STRONG (pattern matching against specific variant)
+
+---
+
 ## Context-Dependent Classification
 
 Some assertions shift classification based on context:

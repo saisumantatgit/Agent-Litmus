@@ -175,6 +175,28 @@ PENDING -> APPROVED -> REJECTED (workflow)
 
 ---
 
+## 8. Security Edge Cases
+
+Inputs designed to exploit common vulnerabilities. Particularly relevant for functions that handle user input, query construction, or file operations.
+
+| Attack Vector | Example Input | Risk |
+|--------------|---------------|------|
+| SQL injection | `' OR 1=1 --`, `'; DROP TABLE users --` | Data breach, data loss |
+| XSS payloads | `<script>alert(1)</script>`, `<img onerror=alert(1)>` | Session hijacking, defacement |
+| Path traversal | `../../../etc/passwd`, `..\..\windows\system32` | Unauthorized file access |
+| Command injection | `; rm -rf /`, `` `whoami` ``, `$(cat /etc/passwd)` | Remote code execution |
+| Prototype pollution | `__proto__`, `constructor.prototype` | Object manipulation, DoS |
+
+**What to check:**
+- Does the function sanitize or reject these inputs?
+- Are parameterized queries used instead of string concatenation?
+- Are file paths resolved and validated against a whitelist?
+- Is user input ever passed to `exec`, `eval`, or shell commands?
+
+**Risk if untested:** Full system compromise, data exfiltration, privilege escalation.
+
+---
+
 ## Priority Matrix
 
 When time is limited, prioritize edge cases by risk:
